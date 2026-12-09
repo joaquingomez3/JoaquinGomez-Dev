@@ -33,11 +33,11 @@ const experience: Entry[] = [
       "Sistema web interno de stock, ventas y precios, entregado y en uso diario. Lo diseñé mobile-first para operar desde el celular con lector de código de barras, con las reglas de negocio validadas siempre del lado del servidor.",
   },
   {
-    title: "Desarrollador Full Stack — Práctica Profesional Supervisada",
-    meta: "Cliente confidencial · Universidad de La Punta",
+    title: "Desarrollador Full Stack en MOFI — Práctica Profesional Supervisada",
+    meta: "MOFI · Mercado de oficios · Universidad de La Punta",
     date: "2026 — Presente",
     detail:
-      "App híbrida Android/iOS con panel web (Flutter/Dart) en equipo de 2. Incorporé Flutter de forma autodidacta y uso IA (Claude, Gemini, ChatGPT) con criterio técnico propio sobre cada solución.",
+      "Plataforma que conecta profesionales de oficios con clientes de su zona: app Android/iOS en Flutter/Dart con panel web de administración, desarrollada en equipo de 2. Incorporé Flutter de forma autodidacta y uso IA (Claude, Gemini, ChatGPT) con criterio técnico propio sobre cada solución.",
   },
 ];
 
@@ -46,12 +46,13 @@ const education: Entry[] = [
     title: "Tecnicatura Universitaria en Desarrollo de Software",
     meta: "Universidad de La Punta",
     date: "2021 — 2026",
-    detail: "Finalización estimada: diciembre 2026.",
+    detail: "Título obtenido: Técnico Universitario en Desarrollo de Software.",
   },
   {
     title: "Diplomatura en Python para Ciencia de Datos y Machine Learning",
     meta: "Universidad de La Punta",
-    date: "2026 — Presente",
+    date: "2026",
+    detail: "Finalizada · 200 horas, de marzo a noviembre de 2026.",
   },
   {
     title: "Bachiller con orientación en Informática",
@@ -61,6 +62,12 @@ const education: Entry[] = [
 ];
 
 const certs: Cert[] = [
+  {
+    title: "Diplomatura en Python para Ciencia de Datos y Machine Learning",
+    issuer: "Universidad de La Punta",
+    year: "2026",
+    file: "/certificado-python-ml.pdf",
+  },
   {
     title: "Flutter — Móvil: De Cero a Experto",
     issuer: "Udemy",
@@ -150,9 +157,9 @@ export default function About() {
 
       <div className="container-fx mt-12 md:mt-16">
         <p className="h-display max-w-5xl text-2xl uppercase leading-[1.05] sm:text-3xl md:text-4xl lg:text-5xl">
-          <LineMask>Estudiante avanzado, ordenado</LineMask>
+          <LineMask>Técnico en Desarrollo de Software,</LineMask>
           <LineMask delay={0.1}>
-            y <span className="text-outline">autodidacta</span>.
+            ordenado y <span className="text-outline">autodidacta</span>.
           </LineMask>
         </p>
 
@@ -197,9 +204,9 @@ export default function About() {
             title="CERTIFICACIONES"
             aside={`0${certs.length} / CURSOS`}
           />
-          <div className="mt-6 grid gap-6 md:grid-cols-3">
+          <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {certs.map((c, i) => (
-              <Reveal key={c.title} delay={(i % 3) * 0.08} className="flex">
+              <Reveal key={c.title} delay={(i % 4) * 0.08} className="flex">
                 <article className="group flex flex-1 flex-col border border-rule bg-bg-raised transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-1 hover:border-accent hover:shadow-[6px_6px_0_0_var(--color-accent)]">
                   <div className="flex items-center justify-between border-b border-rule">
                     <span className="bg-accent px-3 py-2 font-mono text-[10px] font-semibold uppercase tracking-widest text-accent-ink">

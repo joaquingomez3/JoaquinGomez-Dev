@@ -7,7 +7,7 @@ const stats = [
   { tag: "api", value: "+20", label: "endpoints REST" },
   { tag: "horas", value: "+650", label: "ChallengeFit" },
   { tag: "work", value: "5", label: "proyectos" },
-  { tag: "certs", value: "3", label: "certificaciones" },
+  { tag: "certs", value: "4", label: "certificaciones" },
 ];
 
 export default function Hero() {
@@ -63,7 +63,7 @@ export default function Hero() {
               <p className="text-[0.95rem] leading-relaxed text-ink-faint">
                 Backend con Node.js, .NET y Next.js. Frontend con React. Móvil
                 híbrido con Flutter. Con un sistema entregado y en producción
-                para un cliente real, y próximo a graduarme de la Tecnicatura
+                para un cliente real, y recibido de la Tecnicatura
                 Universitaria en Desarrollo de Software (Universidad de La
                 Punta).
               </p>
@@ -134,13 +134,8 @@ export default function Hero() {
         ))}
       </dl>
 
-      {/* Estado + hint de scroll */}
-      <div className="flex items-center justify-between border-y border-rule px-5 py-3 sm:px-8 lg:px-12">
-        <span className="mono flex items-center gap-2 text-[11px] uppercase tracking-[0.14em]">
-          <span className="text-ink-faint">[status]</span>
-          <span className="h-2 w-2 shrink-0 animate-pulse bg-emerald-500" />
-          <span className="text-emerald-400">disponible para trabajar</span>
-        </span>
+      {/* Hint de scroll */}
+      <div className="flex items-center justify-end border-y border-rule px-5 py-3 sm:px-8 lg:px-12">
         <a
           href="#projects"
           className="mono flex items-center gap-2 text-[11px] uppercase tracking-[0.14em] text-ink-faint transition-colors hover:text-accent"

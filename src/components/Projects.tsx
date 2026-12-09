@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, Github, Lock } from "lucide-react";
+import { ArrowUpRight, Github, Globe, Lock } from "lucide-react";
 import SectionHeader from "./SectionHeader";
 import { Reveal } from "./motion/Reveal";
 
@@ -18,6 +18,8 @@ interface Project {
   metrics: string[];
   tech: string[];
   repos?: Repo[];
+  /** Enlaces al sitio en produccion (boton con icono de globo). */
+  sites?: Repo[];
   confidential?: boolean;
   /** Texto del sello cuando el codigo no es publico. */
   privateNote?: string;
@@ -51,14 +53,14 @@ const projects: Project[] = [
   },
   {
     index: "02",
-    title: "Aplicación híbrida para cliente real",
-    role: "Práctica Profesional Supervisada",
-    year: "2026 — En curso",
+    title: "MOFI",
+    role: "Práctica Profesional Supervisada · Mercado de oficios",
+    year: "2026",
     description:
-      "App móvil híbrida Android/iOS con panel de administración web para un cliente del sector de servicios, desarrollada en equipo de 2 bajo acuerdo de confidencialidad. Incorporé Flutter y Dart de forma autodidacta para cubrir un requerimiento real no incluido en el plan de estudios.",
-    metrics: ["Android + iOS", "Panel web admin", "Equipo de 2"],
+      "Plataforma que conecta a plomeros, electricistas, gasistas y otros profesionales de oficios con clientes de su zona. El profesional marca en el mapa su base y su radio de cobertura, recibe solicitudes cercanas, chatea directo con el cliente, organiza su agenda de visitas y recibe avisos en el celular. Suma verificación de identidad (DNI y antecedentes), perfil con fotos de trabajos y reseñas, y una suscripción mensual con débito automático por Mercado Pago, sin comisiones por trabajo. La desarrollamos en un equipo de 2; incorporé Flutter y Dart de forma autodidacta para cubrir un requerimiento real no incluido en el plan de estudios.",
+    metrics: ["Android + iOS", "Panel web admin", "Mercado Pago", "Equipo de 2"],
     tech: ["Flutter", "Dart", "Web Admin", "Git/GitHub"],
-    confidential: true,
+    sites: [{ label: "Visitar sitio", href: "https://mofi.com.ar/" }],
   },
   {
     index: "03",
@@ -76,31 +78,25 @@ const projects: Project[] = [
   },
   {
     index: "04",
-    title: "Sistema de turnos médicos",
-    role: "Proyecto académico · Gestión de consultorios",
-    year: "2024",
+    title: "AIPOS",
+    role: "Producto propio · Binario Dev Labs",
+    year: "2026",
     description:
-      "Sistema web de gestión de turnos con discriminación de 3 roles (secretaria, paciente y administrador). Implementé los CRUD de pacientes, doctores, obras sociales y días feriados, integrando FullCalendar y DataTables, cubriendo todo el flujo desde la solicitud del paciente hasta la confirmación.",
-    metrics: ["7 tablas", "3 roles", "+380 hs", "8-9 pantallas"],
-    tech: ["Node.js", "Express", "MySQL", "Bootstrap", "FullCalendar"],
-    repos: [
-      { label: "Repositorio", href: "https://github.com/joaquingomez3/agenda-consultorios.git" },
-    ],
+      "Sistema de punto de venta y gestión comercial para kioscos, almacenes, autoservicios, verdulerías, distribuidoras y rotiserías. Resuelve la venta en mostrador —lector de códigos, balanza, combos, promociones y pago dividido— junto con stock, compras y proveedores, caja con arqueo, cuenta corriente y fiado, e informe financiero con el margen real por día, semana o mes. Incluye un asistente con IA que responde en castellano sobre ventas, stock y deudores. Tiene dos versiones: una offline que se instala en Windows y funciona sin internet, y una online que corre en el navegador.",
+    metrics: ["Offline + Online", "Asistente IA", "Caja y arqueo", "Fiado"],
+    tech: ["TypeScript", "Node.js", "Prisma", "PostgreSQL"],
+    sites: [{ label: "Visitar sitio", href: "https://aipos.com.ar/" }],
   },
   {
     index: "05",
-    title: "Gestión inmobiliaria web + mobile",
-    role: "Proyecto académico · Equipo de 2",
-    year: "2024",
+    title: "ReservaPlus",
+    role: "Producto propio · Binario Dev Labs",
+    year: "2026",
     description:
-      "Plataforma de gestión inmobiliaria con 3 roles de usuario. Lideré íntegramente la app Android (6 pantallas: login, perfil, propiedades, contratos, inquilinos y carga de imágenes) y participé en partes iguales del desarrollo web en .NET, incluyendo los CRUD de inmuebles, propietarios e inquilinos y el cálculo de pagos mensuales.",
-    metrics: ["Web + Mobile", "3 roles", "6-7 tablas", "Cálculo de pagos"],
-    tech: [".NET", "C#", "MySQL", "Bootstrap", "Android Studio"],
-    repos: [
-      { label: "Web (.NET)", href: "https://github.com/joaquingomez3/BienesRaices-JP.git" },
-      { label: "App Android", href: "https://github.com/joaquingomez3/InmobiliariaApi.git" },
-      { label: "API", href: "https://github.com/joaquingomez3/ApiBienesRaices.git" },
-    ],
+      "Sistema de turnos online y gestión para barberías y otros negocios que trabajan con agenda: estética, canchas, lavaderos y peluquería de mascotas. El cliente reserva desde un link, sin registrarse ni descargar nada; el profesional ve la agenda del día, marca si el cliente vino o no y lleva la caja con ingresos, gastos y ganancia. Suma packs de cortes y personalización de colores para cada negocio, y está pensado mobile-first porque el panel se usa desde el celular mientras se atiende.",
+    metrics: ["Reserva sin registro", "Mobile-first", "Caja integrada", "Multi-rubro"],
+    tech: ["JavaScript", "Vite", "Node.js", "PostgreSQL"],
+    sites: [{ label: "Visitar sitio", href: "https://reservaplus.com.ar/" }],
   },
 ];
 
@@ -159,6 +155,19 @@ function Card({ project }: { project: Project }) {
           </ul>
 
           <div className="mt-5 flex flex-wrap gap-3">
+            {project.sites?.map((site) => (
+              <a
+                key={site.href}
+                href={site.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 border border-rule-strong px-3 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ink transition hover:border-accent hover:text-accent"
+              >
+                <Globe className="h-3.5 w-3.5" />
+                {site.label}
+                <ArrowUpRight className="h-3 w-3" />
+              </a>
+            ))}
             {project.confidential ? (
               <span className="inline-flex items-center gap-2 border border-rule px-3 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-faint">
                 <Lock className="h-3.5 w-3.5" />
@@ -194,7 +203,7 @@ export default function Projects() {
     >
       <SectionHeader
         num="§01"
-        label="SELECCIÓN · 2024—2026"
+        label="SELECCIÓN · 2025—2026"
         title="Proyectos"
         desc="Sistemas entregados a clientes reales, proyectos propios y trabajo académico. Del modelo de datos a la app móvil."
         monoTag="01 / INDEX"
